@@ -85,7 +85,7 @@ def registro():
         # Insertar usuario
         con.execute("""
             INSERT INTO usuarios
-            (nombre, apellido_p, apellido_m, correo, password_hash, id_rol)
+            (nombre, apellido_p, apellido_m, correo, password, id_rol)
             VALUES (%s, %s, %s, %s, %s, %s)
         """, (
             nombre,
@@ -209,10 +209,127 @@ def admin():
 def usuario():
     if "id_usuario" not in session:
         return redirect(url_for("login"))
-    
+
     if session.get("rol") != "Usuario":
-        return "Acceso denegado"
-    return render_template("usuarios.html", nombre=session["nombre"])
+        return "Acceso denegado", 403
+
+    con = mysql.connection.cursor()
+    con.execute("SELECT id_auto, marca, modelo, anio FROM tb_autos")
+    conAutos = con.fetchall()
+    con.close()
+
+    return render_template(
+        "usuarios.html",
+        nombre=session["nombre"],
+        listAutos=conAutos
+    )
+
+
+
+@app.route('/eliminar/<int:id>', methods=['POST'])
+def eliminar(id):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("rol") != "Administrador":
+        return "Acceso denegado", 403
+
+    con = mysql.connection.cursor()
+    con.execute('DELETE FROM usuarios WHERE id = %s', (id,))
+    mysql.connection.commit()
+    con.close()
+
+    flash("El usuario fue eliminado correctamente")
+    return redirect(url_for("admin"))
+
+
+
+@app.route('/actualizar/<int:id>', methods=['POST'])
+def actualizar(id):
+
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("rol") != "Administrador":
+        return "Acceso denegado", 403
+
+    password = request.form["password"]
+
+    password_hash = generate_password_hash(password)
+
+    con = mysql.connection.cursor()
+
+    con.execute(
+        "UPDATE usuarios SET password = %s WHERE id = %s",
+        (password_hash, id)
+    )
+    mysql.connection.commit()
+    con.close()
+
+    flash("La contraseña fue actualizada correctamente")
+    return redirect(url_for("admin"))
+
+
+
+@app.route('/guardarAuto', methods=['POST'])
+def guardar():
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+    if session.get("rol") != "Usuario":
+        return "Acceso denegado", 403
+    
+    marca = request.form['txtMarca']
+    modelo= request.form['txtModelo']
+    anio = request.form['txtAnio']
+    print(marca, modelo, anio)
+
+    con = mysql.connection.cursor()
+    con.execute('INSERT INTO tb_autos(marca, modelo, anio) VALUES(%s, %s, %s)', (marca, modelo, anio))
+    mysql.connection.commit()
+    con.close()
+
+    flash("El auto fue guardado correctamente")
+    return redirect(url_for("usuario"))
+
+@app.route('/actualizarAuto/<int:id>', methods=['POST'])
+def actualizar_auto(id):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("rol") != "Usuario":
+        return "Acceso denegado", 403
+
+    marca = request.form['txtMarca'].strip()
+    modelo = request.form['txtModelo'].strip()
+    anio = request.form['txtAnio'].strip()
+
+    con = mysql.connection.cursor()
+    con.execute(
+        'UPDATE tb_autos SET marca=%s, modelo=%s, anio=%s WHERE id_auto=%s',
+        (marca, modelo, anio, id)
+    )
+    mysql.connection.commit()
+    con.close()
+
+    flash('Se actualizó el auto ' + marca)
+    return redirect(url_for('usuario'))
+
+
+@app.route('/eliminarAuto/<int:id>', methods=['POST'])
+def eliminar_auto(id):
+    if "id_usuario" not in session:
+        return redirect(url_for("login"))
+
+    if session.get("rol") != "Usuario":
+        return "Acceso denegado", 403
+
+    con = mysql.connection.cursor()
+    con.execute('DELETE FROM tb_autos WHERE id_auto=%s', (id,))
+    mysql.connection.commit()
+    con.close()
+
+    flash('Se eliminó el auto')
+    return redirect(url_for('usuario'))
 
 #Ruta de logOut
 @app.route("/logout")
