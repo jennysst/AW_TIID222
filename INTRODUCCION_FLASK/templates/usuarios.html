@@ -5,172 +5,146 @@
 Panel de Usuario
 {% endblock %}
 
-
 {% block content %}
+<!-- Modal editar Auto -->
+<dialog id="my_modal_3" class="modal">
+    <div class="modal-box">
+        <form method="dialog">
+            <button class="btn btn-sm btn-circle btn-ghost absolute right-2 top-2">✕</button>
+        </form>
+        <h1 class="text-lg font-bold mb-4">Auto a editar</h1>
+        <form id="formActualizar" action="" method="POST">
+            <div>
+                <label class="label"><span class="label-text">Marca</span></label>
+                <input id="editMarca" type="text" name="txtMarca"
+                    class="input input-secondary input-bordered w-full validator" minlength="2" maxlength="50"
+                    pattern=".*\S.*" required>
+                <p class="validator-hint text-error text-xs mt-1">
+                    La marca es obligatoria (2 a 50 caracteres)
+                </p>
+            </div>
+            <div>
+                <label class="label"><span class="label-text">Modelo</span></label>
+                <input id="editModelo" type="text" name="txtModelo"
+                    class="input input-secondary input-bordered w-full validator" required minlength="1" maxlength="50"
+                    pattern=".*\S.*">
+                <p class="validator-hint text-error text-xs mt-1">
+                    El modelo es obligatorio (1 a 50 caracteres)
+                </p>
+            </div>
+            <div>
+                <label class="label"><span class="label-text">Año</span></label>
+                <input id="editAnio" type="number" name="txtAnio"
+                    class="input input-secondary input-bordered w-full validator" required min="1885" max="2027"
+                    step="1">
+                <p class="validator-hint text-error text-xs mt-1">
+                    Ingresa un año válido entre 1885 y 2027.
+                </p>
+            </div>
 
-<div class="p-10">
-    <h1 class="text-3xl font-bold">BIENVENIDO USUARIO</h1>
-    <p class="m4-4">
-        Este es el contenido del usuario.
-    </p>
+            <div class="md:mt-6">
+                <button type="submit" class="btn btn-dash btn-error w-full">Actualizar</button>
+            </div>
+        </form>
+    </div>
+</dialog>
 
-
-    <div class="overflow-x-auto">
-        <table class="table">
-            <!-- head -->
-            <thead>
-                <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" class="checkbox" />
-                        </label>
-                    </th>
-                    <th>Name</th>
-                    <th>Job</th>
-                    <th>Favorite Color</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <!-- row 1 -->
-                <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" class="checkbox" />
-                        </label>
-                    </th>
-                    <td>
-                        <div class="flex items-center gap-3">
-                            <div class="avatar">
-                                <div class="mask mask-squircle h-12 w-12">
-                                    <img src="https://img.daisyui.com/images/profile/demo/2@94.webp"
-                                        alt="Avatar Tailwind CSS Component" />
-                                </div>
-                            </div>
-                            <div>
-                                <div class="font-bold">Hart Hagerty</div>
-                                <div class="text-sm opacity-50">United States</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        Zemlak, Daniel and Leannon
-                        <br />
-                        <span class="badge badge-ghost badge-sm">Desktop Support Technician</span>
-                    </td>
-                    <td>Purple</td>
-                    <th>
-                        <button class="btn btn-ghost btn-xs">details</button>
-                    </th>
-                </tr>
-                <!-- row 2 -->
-                <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" class="checkbox" />
-                        </label>
-                    </th>
-                    <td>
-                        <div class="flex items-center gap-3">
-                            <div class="avatar">
-                                <div class="mask mask-squircle h-12 w-12">
-                                    <img src="https://img.daisyui.com/images/profile/demo/3@94.webp"
-                                        alt="Avatar Tailwind CSS Component" />
-                                </div>
-                            </div>
-                            <div>
-                                <div class="font-bold">Brice Swyre</div>
-                                <div class="text-sm opacity-50">China</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        Carroll Group
-                        <br />
-                        <span class="badge badge-ghost badge-sm">Tax Accountant</span>
-                    </td>
-                    <td>Red</td>
-                    <th>
-                        <button class="btn btn-ghost btn-xs">details</button>
-                    </th>
-                </tr>
-                <!-- row 3 -->
-                <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" class="checkbox" />
-                        </label>
-                    </th>
-                    <td>
-                        <div class="flex items-center gap-3">
-                            <div class="avatar">
-                                <div class="mask mask-squircle h-12 w-12">
-                                    <img src="https://img.daisyui.com/images/profile/demo/4@94.webp"
-                                        alt="Avatar Tailwind CSS Component" />
-                                </div>
-                            </div>
-                            <div>
-                                <div class="font-bold">Marjy Ferencz</div>
-                                <div class="text-sm opacity-50">Russia</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        Rowe-Schoen
-                        <br />
-                        <span class="badge badge-ghost badge-sm">Office Assistant I</span>
-                    </td>
-                    <td>Crimson</td>
-                    <th>
-                        <button class="btn btn-ghost btn-xs">details</button>
-                    </th>
-                </tr>
-                <!-- row 4 -->
-                <tr>
-                    <th>
-                        <label>
-                            <input type="checkbox" class="checkbox" />
-                        </label>
-                    </th>
-                    <td>
-                        <div class="flex items-center gap-3">
-                            <div class="avatar">
-                                <div class="mask mask-squircle h-12 w-12">
-                                    <img src="https://img.daisyui.com/images/profile/demo/5@94.webp"
-                                        alt="Avatar Tailwind CSS Component" />
-                                </div>
-                            </div>
-                            <div>
-                                <div class="font-bold">Yancy Tear</div>
-                                <div class="text-sm opacity-50">Brazil</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td>
-                        Wyman-Ledner
-                        <br />
-                        <span class="badge badge-ghost badge-sm">Community Outreach Specialist</span>
-                    </td>
-                    <td>Indigo</td>
-                    <th>
-                        <button class="btn btn-ghost btn-xs">details</button>
-                    </th>
-                </tr>
-            </tbody>
-            <!-- foot -->
-            <tfoot>
-                <tr>
-                    <th></th>
-                    <th>Name</th>
-                    <th>Job</th>
-                    <th>Favorite Color</th>
-                    <th></th>
-                </tr>
-            </tfoot>
-        </table>
+<div>
+    <div class="px-4 pt-6 pb-2 flex items-center gap-3">
+        <h1 class="text-2xl md:text-3xl font-bold tracking-tight text-secondary">GESTION DE AUTOS</h1>
     </div>
 
+    {% with mensajes = get_flashed_messages() %}
+    {% if mensajes %}
+    {% for mensaje in mensajes %}
+    <script>
+        Swal.fire({
+            title: "Listo!",
+            text: "{{mensaje}}",
+            icon: "success"
+        });
+    </script>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
 
-    {% endblock %}
+    <form action="/guardarAuto" method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-start p-4 rounded-box">
+        <div>
+            <label class="label"><span class="label-text">Marca</span></label>
+            <input type="text" name="txtMarca" placeholder="Escribe la marca del auto"
+                class="input input-secondary input-bordered w-full validator" minlength="2" maxlength="50"
+                pattern=".*\S.*" required>
+            <p class="validator-hint text-error text-xs mt-1">
+                La marca es obligatoria (2 a 50 caracteres)
+            </p>
+        </div>
+        <div>
+            <label class="label"><span class="label-text">Modelo</span></label>
+            <input type="text" name="txtModelo" placeholder="Escribe el modelo del auto"
+                class="input input-secondary input-bordered w-full validator" required minlength="1" maxlength="50"
+                pattern=".*\S.*">
+            <p class="validator-hint text-error text-xs mt-1">
+                El modelo es obligatorio (1 a 50 caracteres)
+            </p>
+        </div>
+        <div>
+            <label class="label"><span class="label-text">Año</span></label>
+            <input type="number" name="txtAnio" placeholder="Escribe el año del auto"
+                class="input input-secondary input-bordered w-full validator" required min="1885" max="2027" step="1">
+            <p class="validator-hint text-error text-xs mt-1">
+                Ingresa un año válido entre 1885 y 2027.
+            </p>
+        </div>
+        <div class="md:mt-6">
+            <button type="submit" class="btn btn-dash btn-error w-full">Guardar</button>
+        </div>
+    </form>
+</div>
 
-    <!--{{ url_for('login')}}-->
+<div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 m-4">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for alb in listAutos %}
+            <tr>
+                <td>{{ alb[0] }}</td>
+                <td>{{ alb[1] }}</td>
+                <td>{{ alb[2] }}</td>
+                <td>{{ alb[3] }}</td>
+                <td>
+                    <button type="button" class="btn btn-soft btn-secondary"
+                        onclick="abrirModalEditar('{{ alb[0] }}', '{{ alb[1] }}', '{{ alb[2] }}', '{{ alb[3] }}')">
+                        Editar
+                    </button>
+                </td>
+                <td>
+                    <form action="/eliminarAuto/{{ alb[0] }}" method="POST">
+                        <button class="btn btn-soft btn-primary" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function abrirModalEditar(id, marca, modelo, anio) {
+        document.getElementById("formActualizar").action = "/actualizarAuto/" + id;
+        document.getElementById("editMarca").value = marca;
+        document.getElementById("editModelo").value = modelo;
+        document.getElementById("editAnio").value = anio;
+        document.getElementById("my_modal_3").showModal();
+    }
+</script>
+{% endblock %}
+
+<!--{{ url_for('login')}}-->
